@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101114" />
+    <meta name="description" content="Dein Offline-Planer für Ziele, Alltag und Fitness 2027." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>2027 — Planner Plus</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" data-view="home" aria-label="Zur Startseite">
+          <span class="brand-mark">27</span><span>PLANNER <i>PLUS</i></span>
+        </button>
+        <div class="top-actions">
+          <button class="icon-button" id="install-button" hidden title="App installieren" aria-label="App installieren">⇩</button>
+          <button class="icon-button" id="backup-button" title="Backup exportieren" aria-label="Backup exportieren">↗</button>
+          <button class="icon-button" id="menu-button" title="Einstellungen" aria-label="Einstellungen">•••</button>
+        </div>
+      </header>
+
+      <nav class="nav-tabs" aria-label="Hauptnavigation">
+        <button class="nav-tab active" data-view="home">Übersicht</button>
+        <button class="nav-tab" data-view="planner">Planer</button>
+        <button class="nav-tab" data-view="fitness">Fitness</button>
+        <button class="nav-tab" data-view="year">Jahr 2027</button>
+      </nav>
+
+      <main id="main-content" tabindex="-1"></main>
+      <footer class="app-footer"><span><b class="offline-dot"></b> Offline bereit</span><span>Deine Daten bleiben auf diesem Gerät.</span></footer>
+    </div>
+
+    <dialog id="settings-dialog" class="modal">
+      <form method="dialog" class="modal-card" id="settings-form">
+        <div class="modal-heading"><div><p class="eyebrow">DEIN SETUP</p><h2>Einstellungen</h2></div><button class="icon-button close-dialog" aria-label="Schließen">×</button></div>
+        <p class="muted small">PC und Android synchronisieren sich nicht automatisch. Exportiere regelmäßig ein Backup und importiere es auf dem anderen Gerät.</p>
+        <div class="settings-section"><h3>Ziele & Training</h3><div class="settings-grid">
+          <label>Jahresziel sparen (€)<input type="number" min="1" id="setting-savings"></label>
+          <label>Gym-Tage pro Woche<input type="number" min="1" max="7" id="setting-gym"></label>
+          <label>Läufe pro Woche<input type="number" min="1" max="7" id="setting-run"></label>
+          <label>Basketball-Tage (bis April)<input type="number" min="0" max="7" id="setting-basketball"></label>
+          <label>Bankdrücken (kg)<input type="number" min="1" id="setting-bench"></label>
+          <label>5-km-Ziel (Minuten)<input type="number" min="1" id="setting-5k"></label>
+          <label>50-km-Ziel (Stunden)<input type="number" min="1" id="setting-50k"></label>
+          <label>Notenschnitt-Ziel<input type="number" min="1" max="6" step="0.1" id="setting-grade"></label>
+        </div></div>
+        <div class="settings-section"><h3>Look anpassen</h3><label>Farbwelt</label><div class="swatch-row" id="theme-options"></div><label class="space-top">Hintergrund-Ort</label><div class="place-grid" id="place-options"></div>
+          <label class="upload-look space-top">Eigenes Foto als Look <input type="file" id="look-upload" accept="image/*"><span>Foto auswählen</span></label>
+          <button type="button" class="text-button" id="clear-look" hidden>Eigenes Foto entfernen</button>
+        </div>
+        <div class="settings-section"><h3>Backup & Restore</h3><div class="button-row"><button type="button" class="button secondary" id="restore-button">JSON wiederherstellen</button><button type="button" class="button secondary" id="settings-backup-button">Backup herunterladen</button><input type="file" id="restore-file" accept="application/json,.json" hidden></div></div>
+        <div class="settings-section"><button type="button" class="text-button" id="help-button">Android-Installation & Datenschutz öffnen ↗</button></div>
+        <p class="muted tiny">Wearable-Sync: kein Live-Sync. Garmin-Exporte und andere Dateien kannst du im Fitnessbereich importieren.</p>
+        <div class="modal-actions"><button class="button primary">Fertig</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="help-dialog" class="modal">
+      <form method="dialog" class="modal-card">
+        <div class="modal-heading"><div><p class="eyebrow">DATEN & INSTALLATION</p><h2>Dein Planer, lokal</h2></div><button class="icon-button" aria-label="Schließen">×</button></div>
+        <div class="notice"><strong>Backup ist wichtig.</strong><p>Browserdaten können beim Löschen des Browser-Speichers verloren gehen. Nutze „JSON-Backup herunterladen“ regelmäßig.</p></div>
+        <p>Die Daten bleiben auf diesem Gerät. Es gibt keine automatische Synchronisierung zwischen PC und Android.</p>
+        <h3>Android installieren</h3><ol><li>Öffne die gehostete HTTPS-Adresse in Chrome.</li><li>Tippe auf <b>⋮ → App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>.</li><li>Bestätige. Die App erscheint auf deinem Startbildschirm und funktioniert danach auch offline.</li></ol>
+        <h3>Lokal am PC starten</h3><p>Im Projektordner im Terminal: <code>python -m http.server 8000</code>. Dann <code>http://localhost:8000</code> öffnen. Alternativ: <code>npx serve .</code>.</p>
+        <p class="muted small">Für das Smartphone kannst du den Ordner auf GitHub Pages, Netlify oder Vercel veröffentlichen. PWA-Installation braucht HTTPS; localhost ist für PC-Tests freigegeben.</p>
+        <div class="modal-actions"><button class="button primary">Verstanden</button></div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
